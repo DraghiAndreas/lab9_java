@@ -49,4 +49,22 @@ public class MasinaRepository {
                 .setParameter("an", anCurent - 5)
                 .getResultList();
     }
+
+    public long countByMarcaStream(String marca) {
+        return findAll().stream()
+                .filter(m -> m.getMarca().equalsIgnoreCase(marca))
+                .count();
+    }
+
+    public long countSub100000KmStream() {
+        return findAll().stream()
+                .filter(m -> m.getKm() < 100000)
+                .count();
+    }
+
+    public List<Masina> findMaiNoiDe5AniStream(int anCurent) {
+        return findAll().stream()
+                .filter(m -> m.getAnFabricatie() > anCurent - 5)
+                .toList();
+    }
 }

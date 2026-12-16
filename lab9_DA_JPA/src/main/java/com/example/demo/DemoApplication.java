@@ -54,6 +54,16 @@ public class DemoApplication implements CommandLineRunner {
         logger.info("f) Numarul de masini cu sub 100 000 km: {}", nrSub100000);
 
         afiseazaLista("g) Masinile mai noi de 5 ani:", repository.findMaiNoiDe5Ani(Year.now().getValue()));
+
+        long nrMarcaStream = repository.countByMarcaStream(marca);
+        System.out.println("e) [Stream API] Numarul de masini cu marca " + marca + ": " + nrMarcaStream);
+        logger.info("e) [Stream API] Numarul de masini cu marca {}: {}", marca, nrMarcaStream);
+
+        long nrSub100000Stream = repository.countSub100000KmStream();
+        System.out.println("f) [Stream API] Numarul de masini cu sub 100 000 km: " + nrSub100000Stream);
+        logger.info("f) [Stream API] Numarul de masini cu sub 100 000 km: {}", nrSub100000Stream);
+
+        afiseazaLista("g) [Stream API] Masinile mai noi de 5 ani:", repository.findMaiNoiDe5AniStream(Year.now().getValue()));
     }
 
     private void afiseazaLista(String titlu, List<Masina> masini) {
